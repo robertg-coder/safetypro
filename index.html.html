@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>SafetyPro Suite — AI-Powered Safety Management</title>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;background:#f5f5f0;color:#1a1a1a;min-height:100vh;-webkit-font-smoothing:antialiased}
+:root{--navy:#1F3864;--blue:#2E75B6;--lblue:#D5E8F0;--green:#70AD47;--amber:#FFC000;--red:#C00000;--lgray:#F2F2F2;--dgray:#595959;--border:#dddad0;--bg2:#f8f7f3;--white:#fff;--radius:8px;--radius-lg:10px}
+.header{background:var(--navy);color:#fff;padding:14px 16px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:10px}
+.header-left .title{font-size:18px;font-weight:700;letter-spacing:-.3px;line-height:1.2}
+.header-left .sub{font-size:11px;opacity:.7;margin-top:3px}
+.header-right{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:8px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;white-space:nowrap}
+.stat-row{display:-webkit-flex;display:flex;gap:8px}
+.stat{background:rgba(255,255,255,.12);border-radius:6px;padding:4px 10px;font-size:11px;text-align:center;min-width:52px}
+.stat b{display:block;font-size:17px;font-weight:700;line-height:1.1}
+.wrapper{max-width:1100px;margin:0 auto;padding:14px 14px 40px}
+.control-bar{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:14px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:12px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.control-bar label{font-size:12px;font-weight:700;color:var(--navy);white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.control-bar select{border:1.5px solid var(--blue);border-radius:var(--radius);padding:8px 10px;font-size:14px;font-weight:600;color:var(--navy);background:#fff;cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232E75B6' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;min-width:0;-webkit-flex:1;flex:1;max-width:320px}
+.control-bar .ind-desc{font-size:12px;color:var(--dgray);-webkit-flex:1;flex:1;min-width:160px}
+nav{display:-webkit-flex;display:flex;gap:6px;margin-bottom:14px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.nav-btn{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:8px 13px;font-size:13px;font-weight:500;cursor:pointer;color:var(--dgray);-webkit-transition:all .15s;transition:all .15s;-webkit-appearance:none;touch-action:manipulation;line-height:1.3}
+.nav-btn:hover,.nav-btn:focus{border-color:var(--blue);color:var(--blue);outline:none}
+.nav-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.section{display:none}.section.active{display:block}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.card-sub{font-size:13px;color:var(--dgray);margin-bottom:12px}
+.grid2{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:14px}
+.grid2>div{-webkit-flex:1 1 240px;flex:1 1 240px;min-width:0}
+.grid3{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:10px}
+.grid3>div{-webkit-flex:1 1 120px;flex:1 1 120px;min-width:0}
+.home-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:12px}
+.home-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;cursor:pointer;-webkit-flex:1 1 280px;flex:1 1 280px;min-width:0;-webkit-transition:border-color .15s;transition:border-color .15s;touch-action:manipulation}
+.home-card:hover,.home-card:focus{border-color:var(--blue);outline:none}
+.home-card-icon{width:34px;height:34px;border-radius:8px;background:var(--lblue);display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-bottom:9px;font-size:17px}
+.home-card-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.home-card-sub{font-size:12px;color:var(--dgray);line-height:1.5;margin-bottom:11px}
+label.field-label{display:block;font-size:11px;font-weight:700;color:var(--dgray);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+input,select.field-select,textarea{width:100%;border:1px solid #ccc9be;border-radius:var(--radius);padding:9px 10px;font-size:14px;font-family:inherit;color:#1a1a1a;background:#fff;margin-bottom:11px;-webkit-appearance:none;-moz-appearance:none;appearance:none;-webkit-transition:border-color .15s;transition:border-color .15s}
+select.field-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+input:focus,select.field-select:focus,textarea:focus{outline:none;border-color:var(--blue);-webkit-box-shadow:0 0 0 3px rgba(46,117,182,.12);box-shadow:0 0 0 3px rgba(46,117,182,.12)}
+textarea{min-height:72px;resize:vertical}
+.btn{background:#fff;border:1px solid #ccc9be;border-radius:var(--radius);padding:10px 18px;font-size:14px;font-weight:500;cursor:pointer;color:#1a1a1a;-webkit-transition:all .15s;transition:all .15s;font-family:inherit;-webkit-appearance:none;touch-action:manipulation;line-height:1.3;display:inline-block}
+.btn:hover,.btn:focus{background:var(--bg2);border-color:#aaa;outline:none}
+.btn:active{-webkit-transform:scale(.98);transform:scale(.98)}
+.btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-primary:hover,.btn-primary:focus{background:#2a4a80;border-color:#2a4a80}
+.btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-blue:hover{background:#1a5a96;border-color:#1a5a96}
+.metric{background:var(--bg2);border-radius:var(--radius);padding:12px;text-align:center}
+.metric-label{font-size:10px;color:var(--dgray);margin-bottom:2px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.metric-value{font-size:22px;font-weight:700;color:var(--navy)}
+.rag-g{color:#1e5c1a;background:#C6EFCE;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;display:inline-block}
+.rag-a{color:#7a4f00;background:#FFEB9C;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;display:inline-block}
+.rag-r{color:#7a0000;background:#FFC7CE;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;display:inline-block}
+.crit{font-size:10px;color:#7a0000;background:#FFC7CE;padding:1px 5px;border-radius:4px;white-space:nowrap;font-weight:700;margin-left:4px}
+.std{font-size:10px;color:var(--dgray);background:var(--lgray);padding:1px 5px;border-radius:4px;white-space:nowrap;margin-left:4px}
+.checklist-item{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #f0ede6}
+.checklist-item:last-child{border-bottom:none}
+.checklist-item .ci-label{margin:0;font-size:13px;color:#1a1a1a;-webkit-flex:1;flex:1;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.4}
+.ci-select{width:130px!important;min-width:130px;max-width:130px;margin:0!important;-webkit-flex-shrink:0;flex-shrink:0;font-size:12px!important;padding:7px 26px 7px 8px!important}
+.tab-row{display:-webkit-flex;display:flex;gap:5px;margin-bottom:12px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.tab{background:#fff;border:1px solid var(--border);border-radius:6px;padding:5px 9px;font-size:11px;font-weight:500;cursor:pointer;color:var(--dgray);-webkit-transition:all .15s;transition:all .15s;-webkit-appearance:none;touch-action:manipulation}
+.tab:hover{border-color:var(--blue);color:var(--blue)}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tab.done{background:var(--green);color:#fff;border-color:var(--green)}
+.ai-output{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:10px;font-size:13px;line-height:1.8;color:#1a1a1a;white-space:pre-wrap;font-family:'Courier New',Courier,monospace;max-height:560px;overflow-y:auto;-webkit-overflow-scrolling:touch;word-break:break-word}
+.loading{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:10px;color:var(--dgray);font-size:13px;padding:14px;background:var(--bg2);border-radius:var(--radius);margin-top:10px;border:1px solid var(--border)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--blue);-webkit-animation:pulse 1.2s infinite;animation:pulse 1.2s infinite;-webkit-flex-shrink:0;flex-shrink:0}
+.dot:nth-child(2){-webkit-animation-delay:.2s;animation-delay:.2s}
+.dot:nth-child(3){-webkit-animation-delay:.4s;animation-delay:.4s}
+@-webkit-keyframes pulse{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.2}50%{opacity:1}}
+.score-bar-wrap{height:8px;background:#e8e5dc;border-radius:4px;overflow:hidden}
+.score-bar{height:100%;border-radius:4px;-webkit-transition:width .4s;transition:width .4s}
+.sec-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #f0ede6;font-size:13px}
+.sec-row:last-child{border-bottom:none}
+.sec-name{-webkit-flex:1;flex:1;color:#1a1a1a;font-size:12px}
+.sec-bar-wrap{width:90px;-webkit-flex-shrink:0;flex-shrink:0}
+.sec-pct{width:36px;text-align:right;color:var(--dgray);font-weight:700;font-size:12px}
+.sec-rag{width:16px;height:16px;border-radius:3px;-webkit-flex-shrink:0;flex-shrink:0}
+.sec-hdr{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;-webkit-justify-content:space-between;justify-content:space-between;margin-bottom:14px;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px}
+.sec-hdr h2{font-size:17px;font-weight:700;color:var(--navy)}
+.sec-hdr p{font-size:13px;color:var(--dgray);margin-top:2px}
+.out-hdr{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;margin-bottom:8px;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px}
+.out-hdr h3{font-size:14px;font-weight:700;color:var(--navy)}
+.copy-btn{background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;color:var(--dgray);-webkit-appearance:none;touch-action:manipulation}
+.copy-btn:hover{background:var(--bg2)}
+.notice{background:#fff7df;border:1px solid #f0d060;border-radius:var(--radius);padding:11px 13px;margin-bottom:12px;font-size:13px;color:#6b4f00;line-height:1.6}
+.notice strong{color:#4a3600}
+.footer{background:var(--navy);color:rgba(255,255,255,.6);text-align:center;padding:14px 16px;font-size:11px;line-height:1.7;margin-top:20px}
+.footer strong{color:#fff}
+.reg-pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.pill-us{background:#c8e6ff;color:#003d7a}
+.pill-uk{background:#ffe0c8;color:#7a2500}
+.btn-row{display:-webkit-flex;display:flex;gap:8px;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:12px}
+@media(max-width:480px){
+  .header-left .title{font-size:16px}
+  .wrapper{padding:10px 10px 32px}
+  .nav-btn{padding:7px 10px;font-size:12px}
+  .home-card{-webkit-flex:1 1 100%;flex:1 1 100%}
+  .grid2>div{-webkit-flex:1 1 100%;flex:1 1 100%}
+  .grid3>div{-webkit-flex:1 1 calc(50% - 5px);flex:1 1 calc(50% - 5px)}
+  .sec-bar-wrap{width:60px}
+  .ai-output{font-size:12px;padding:10px;max-height:420px}
+  .ci-select{width:120px!important;min-width:120px;max-width:120px}
+  .control-bar select{max-width:100%}
+}
+@media(min-width:481px) and (max-width:768px){
+  .home-card{-webkit-flex:1 1 calc(50% - 6px);flex:1 1 calc(50% - 6px)}
+}
+@supports(-webkit-overflow-scrolling:touch){
+  input,select,textarea,button{font-size:16px}
+  .ci-select{font-size:13px!important}
+  label.field-label{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="title">SafetyPro Suite</div>
+    <div class="sub">AI-Powered Safety Management &mdash; US/OSHA &amp; UK Editions</div>
+  </div>
+  <div class="header-right">
+    <div class="stat-row">
+      <div class="stat"><b id="doc-count">0</b>Docs</div>
+      <div class="stat"><b id="audit-count">0</b>Audits</div>
+    </div>
+    <div class="badge">SMP &amp; CHST Verified</div>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <div class="control-bar">
+    <label for="global-sel">Regulatory framework &amp; industry:</label>
+    <select id="global-sel" onchange="updateGlobal()">
+      <optgroup label="&#127482;&#127480; United States — OSHA">
+        <option value="us_construction">US Construction (OSHA 29 CFR 1926)</option>
+        <option value="us_agriculture">US Agriculture (OSHA 29 CFR 1928)</option>
+        <option value="us_maritime">US Maritime (OSHA 29 CFR 1915/1917/1918)</option>
+        <option value="us_general">US General Industry (OSHA 29 CFR 1910)</option>
+      </optgroup>
+      <optgroup label="&#127468;&#127463; United Kingdom — HSE">
+        <option value="uk_construction">UK Construction (CDM 2015 / HSE)</option>
+        <option value="uk_agriculture">UK Agriculture (HSE / AW Regs)</option>
+        <option value="uk_maritime">UK Maritime (MCA / SOLAS / MLC)</option>
+        <option value="uk_general">UK General Industry (HSWA 1974 / HSE)</option>
+      </optgroup>
+    </select>
+    <div class="ind-desc" id="ind-desc">Select your regulatory framework — all tools adapt automatically.</div>
+  </div>
+
+  <nav>
+    <button class="nav-btn active" onclick="showSec('home')">&#8962; Home</button>
+    <button class="nav-btn" onclick="showSec('rams')">Risk Assessment</button>
+    <button class="nav-btn" onclick="showSec('audit')">Site Audit</button>
+    <button class="nav-btn" onclick="showSec('incident')">Incident Report</button>
+    <button class="nav-btn" onclick="showSec('induction')">Induction</button>
+    <button class="nav-btn" onclick="showSec('toolbox')">Toolbox Talk</button>
+  </nav>
+
+  <!-- HOME -->
+  <div id="home" class="section active">
+    <div class="notice"><strong>Getting started:</strong> Select your regulatory framework above (US/OSHA or UK/HSE), then choose a tool. All documents reference the correct regulations for your jurisdiction automatically. Requires internet for AI generation.</div>
+    <div class="home-grid">
+      <div class="home-card" onclick="showSec('rams')" tabindex="0" role="button">
+        <div class="home-card-icon">&#128203;</div>
+        <div class="home-card-title">Risk Assessment / JHA / RAMS</div>
+        <div class="home-card-sub">Select your task type and generate a complete risk assessment, JHA, RAMS or SWMS — with hazard table, method statement, PPE list and emergency arrangements.</div>
+        <button class="btn btn-primary" style="width:100%">Generate document &rarr;</button>
+      </div>
+      <div class="home-card" onclick="showSec('audit')" tabindex="0" role="button">
+        <div class="home-card-icon">&#10003;</div>
+        <div class="home-card-title">Site / Workplace Audit</div>
+        <div class="home-card-sub">Industry-specific inspection checklists aligned to OSHA or UK standards. Auto-scores each section, generates RAG status and a full AI audit report.</div>
+        <button class="btn btn-blue" style="width:100%">Start audit &rarr;</button>
+      </div>
+      <div class="home-card" onclick="showSec('incident')" tabindex="0" role="button">
+        <div class="home-card-icon">&#9888;</div>
+        <div class="home-card-title">Incident Investigation</div>
+        <div class="home-card-sub">Log any incident or near-miss. AI generates a formal investigation report with 5-Whys root cause analysis, corrective actions and OSHA/RIDDOR reporting assessment.</div>
+        <button class="btn" style="width:100%">New report &rarr;</button>
+      </div>
+      <div class="home-card" onclick="showSec('induction')" tabindex="0" role="button">
+        <div class="home-card-icon">&#128101;</div>
+        <div class="home-card-title">Induction Builder</div>
+        <div class="home-card-sub">Enter site details and generate a complete, site-specific worker induction document with sign-off sheet — referencing correct jurisdictional requirements.</div>
+        <button class="btn" style="width:100%">Build induction &rarr;</button>
+      </div>
+      <div class="home-card" onclick="showSec('toolbox')" tabindex="0" role="button">
+        <div class="home-card-icon">&#128172;</div>
+        <div class="home-card-title">Toolbox Talk Generator</div>
+        <div class="home-card-sub">Pick an industry and topic — get a ready-to-deliver 10-15 minute safety talk with hazards, OSHA/UK legal requirements, controls and a sign-off sheet.</div>
+        <button class="btn" style="width:100%">Generate talk &rarr;</button>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:12px 14px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);font-size:12px;color:var(--dgray);line-height:1.7">
+      <strong style="color:var(--navy)">About SafetyPro Suite:</strong> All content is AI-generated and informed by professional safety management practice. US edition references OSHA standards (29 CFR 1910/1926/1915/1928). UK edition references HSE guidance, CDM 2015, HSWA 1974 and applicable regulations. Content verified by a Safety Management Professional (SMP) &amp; Construction Health and Safety Technician (CHST). Always review AI-generated documents before use and apply professional judgement. &copy; SafetyPro Suite — Licensed for use by the purchasing organisation only.
+    </div>
+  </div>
+
+  <!-- RISK ASSESSMENT -->
+  <div id="rams" class="section">
+    <div class="sec-hdr">
+      <div><h2>Risk Assessment / JHA / RAMS</h2><p id="rams-sub">AI-generated risk assessment for your task</p></div>
+      <button class="btn" onclick="showSec('home')">&larr; Home</button>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <div>
+          <label class="field-label">Regulatory framework &amp; industry</label>
+          <select class="field-select" id="rams-reg" onchange="updateTaskTypes()">
+            <optgroup label="United States — OSHA">
+              <option value="us_construction">US Construction (OSHA 1926)</option>
+              <option value="us_agriculture">US Agriculture (OSHA 1928)</option>
+              <option value="us_maritime">US Maritime (OSHA 1915/1917/1918)</option>
+              <option value="us_general">US General Industry (OSHA 1910)</option>
+            </optgroup>
+            <optgroup label="United Kingdom — HSE">
+              <option value="uk_construction">UK Construction (CDM 2015)</option>
+              <option value="uk_agriculture">UK Agriculture (HSE)</option>
+              <option value="uk_maritime">UK Maritime (MCA/SOLAS)</option>
+              <option value="uk_general">UK General Industry (HSWA 1974)</option>
+            </optgroup>
+          </select>
+          <label class="field-label">Task / operation type</label>
+          <select class="field-select" id="rams-task"><option value="">Select task type...</option></select>
+          <label class="field-label">Organisation / company</label>
+          <input type="text" id="rams-org" placeholder="Company name" autocomplete="organization">
+          <label class="field-label">Site / location / vessel</label>
+          <input type="text" id="rams-site" placeholder="Site name or address" autocomplete="off">
+        </div>
+        <div>
+          <label class="field-label">Supervisor / responsible person</label>
+          <input type="text" id="rams-sup" placeholder="Name" autocomplete="name">
+          <label class="field-label">Number of workers</label>
+          <input type="number" id="rams-workers" placeholder="e.g. 4" min="1" inputmode="numeric">
+          <label class="field-label">Planned duration</label>
+          <input type="text" id="rams-dur" placeholder="e.g. 2 days" autocomplete="off">
+          <label class="field-label">Document type</label>
+          <select class="field-select" id="rams-dtype">
+            <option value="JHA">JHA — Job Hazard Analysis</option>
+            <option value="JSA">JSA — Job Safety Analysis</option>
+            <option value="Risk Assessment">Risk Assessment</option>
+            <option value="RAMS">RAMS — Risk Assessment &amp; Method Statement</option>
+            <option value="SWMS">SWMS — Safe Work Method Statement</option>
+          </select>
+        </div>
+      </div>
+      <label class="field-label">Site-specific hazards, constraints &amp; equipment</label>
+      <textarea id="rams-details" placeholder="e.g. Adjacent to live road. Overhead power lines present. Working near water. Specific plant/equipment. Environmental constraints."></textarea>
+      <button class="btn btn-primary" onclick="generateRAMS()">Generate with AI &rarr;</button>
+    </div>
+    <div id="rams-out" style="display:none">
+      <div class="out-hdr"><h3>Generated document</h3><button class="copy-btn" onclick="copyOut('rams-text',this)">Copy to clipboard</button></div>
+      <div class="ai-output" id="rams-text"></div>
+    </div>
+  </div>
+
+  <!-- AUDIT -->
+  <div id="audit" class="section">
+    <div class="sec-hdr">
+      <div><h2>Site / Workplace Audit</h2><p>Industry-specific inspection with auto scoring</p></div>
+      <button class="btn" onclick="showSec('home')">&larr; Home</button>
+    </div>
+    <div id="audit-setup" class="card">
+      <div class="card-title">Audit details</div>
+      <div class="grid2">
+        <div>
+          <label class="field-label">Regulatory framework &amp; industry</label>
+          <select class="field-select" id="audit-reg" onchange="updateAuditReg()">
+            <optgroup label="United States — OSHA">
+              <option value="us_construction">US Construction (OSHA 1926)</option>
+              <option value="us_agriculture">US Agriculture (OSHA 1928)</option>
+              <option value="us_maritime">US Maritime (OSHA 1915/1917/1918)</option>
+              <option value="us_general">US General Industry (OSHA 1910)</option>
+            </optgroup>
+            <optgroup label="United Kingdom — HSE">
+              <option value="uk_construction">UK Construction (CDM 2015)</option>
+              <option value="uk_agriculture">UK Agriculture (HSE)</option>
+              <option value="uk_maritime">UK Maritime (MCA/SOLAS)</option>
+              <option value="uk_general">UK General Industry (HSWA 1974)</option>
+            </optgroup>
+          </select>
+          <label class="field-label">Site / workplace name</label>
+          <input type="text" id="audit-site" placeholder="Location name" autocomplete="off">
+          <label class="field-label">Organisation</label>
+          <input type="text" id="audit-org" placeholder="Company name" autocomplete="organization">
+        </div>
+        <div>
+          <label class="field-label">Auditor name</label>
+          <input type="text" id="audit-auditor" placeholder="Your name" autocomplete="name">
+          <label class="field-label">Auditor qualification</label>
+          <input type="text" id="audit-qual" placeholder="e.g. CHST, SMP, NEBOSH, OSHA 30-hr" autocomplete="off">
+          <label class="field-label">Audit date</label>
+          <input type="date" id="audit-date" autocomplete="off">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="startAudit()">Begin audit &rarr;</button>
+    </div>
+    <div id="audit-main" style="display:none">
+      <div class="tab-row" id="audit-tabs"></div>
+      <div id="audit-list"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="prevSec2()">&larr; Previous</button>
+        <button class="btn btn-blue" onclick="nextSec2()">Next &rarr;</button>
+        <button class="btn btn-primary" style="margin-left:auto" onclick="finishAudit()">Finish &amp; score</button>
+      </div>
+    </div>
+    <div id="audit-results" style="display:none">
+      <div class="card">
+        <div style="display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;-webkit-justify-content:space-between;justify-content:space-between;margin-bottom:12px;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px">
+          <div><div style="font-size:15px;font-weight:700;color:var(--navy)">Audit complete</div><div style="font-size:12px;color:var(--dgray);margin-top:2px" id="audit-res-info"></div></div>
+          <div id="overall-rag"></div>
+        </div>
+        <div class="grid3" style="margin-bottom:14px">
+          <div class="metric"><div class="metric-label">Score</div><div class="metric-value" id="res-score">--</div></div>
+          <div class="metric"><div class="metric-label">Percentage</div><div class="metric-value" id="res-pct">--</div></div>
+          <div class="metric"><div class="metric-label">Non-conformances</div><div class="metric-value" id="res-nc">--</div></div>
+        </div>
+        <div id="sec-scores"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="generateAuditReport()">Generate AI report &rarr;</button>
+          <button class="btn" onclick="resetAudit()">New audit</button>
+        </div>
+      </div>
+      <div id="audit-report-wrap" style="display:none">
+        <div class="out-hdr"><h3>Audit report</h3><button class="copy-btn" onclick="copyOut('audit-report',this)">Copy to clipboard</button></div>
+        <div class="ai-output" id="audit-report"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INCIDENT -->
+  <div id="incident" class="section">
+    <div class="sec-hdr">
+      <div><h2>Incident Investigation Report</h2><p>Root cause analysis &amp; formal report</p></div>
+      <button class="btn" onclick="showSec('home')">&larr; Home</button>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <div>
+          <label class="field-label">Regulatory framework</label>
+          <select class="field-select" id="inc-reg">
+            <optgroup label="United States — OSHA">
+              <option value="us_construction">US Construction</option>
+              <option value="us_agriculture">US Agriculture</option>
+              <option value="us_maritime">US Maritime</option>
+              <option value="us_general">US General Industry</option>
+            </optgroup>
+            <optgroup label="United Kingdom — HSE">
+              <option value="uk_construction">UK Construction</option>
+              <option value="uk_agriculture">UK Agriculture</option>
+              <option value="uk_maritime">UK Maritime</option>
+              <option value="uk_general">UK General Industry</option>
+            </optgroup>
+          </select>
+          <label class="field-label">Organisation / site</label>
+          <input type="text" id="inc-site" placeholder="Company / site name" autocomplete="organization">
+          <label class="field-label">Incident type</label>
+          <select class="field-select" id="inc-type">
+            <option>Accident with injury</option>
+            <option>Near-miss</option>
+            <option>Dangerous occurrence</option>
+            <option>Ill health / occupational disease</option>
+            <option>Property / equipment damage</option>
+            <option>Environmental incident</option>
+            <option>Security incident</option>
+          </select>
+          <label class="field-label">Date &amp; time</label>
+          <input type="text" id="inc-dt" placeholder="e.g. March 14 2026, 10:30 AM" autocomplete="off">
+        </div>
+        <div>
+          <label class="field-label">Location</label>
+          <input type="text" id="inc-loc" placeholder="Specific location" autocomplete="off">
+          <label class="field-label">Person(s) involved</label>
+          <input type="text" id="inc-persons" placeholder="Name, role, employer" autocomplete="off">
+          <label class="field-label">Reported by</label>
+          <input type="text" id="inc-reporter" placeholder="Name and role" autocomplete="name">
+          <label class="field-label">Severity / outcome</label>
+          <select class="field-select" id="inc-sev">
+            <option>Minor injury — first aid only</option>
+            <option>Injury requiring medical treatment</option>
+            <option>Lost time injury (LTI)</option>
+            <option>Serious / life-threatening injury</option>
+            <option>Fatality</option>
+            <option>Near-miss — no injury</option>
+            <option>Property damage only</option>
+          </select>
+        </div>
+      </div>
+      <label class="field-label">Describe what happened</label>
+      <textarea id="inc-desc" placeholder="Factual, chronological account: what activity was being carried out, what went wrong, what was the outcome..."></textarea>
+      <label class="field-label">Immediate actions taken</label>
+      <textarea id="inc-actions" placeholder="First aid, emergency services, notifications, area secured..." style="min-height:56px"></textarea>
+      <button class="btn btn-primary" onclick="generateIncident()">Generate investigation report &rarr;</button>
+    </div>
+    <div id="inc-out" style="display:none">
+      <div class="out-hdr"><h3>Investigation report</h3><button class="copy-btn" onclick="copyOut('inc-text',this)">Copy to clipboard</button></div>
+      <div class="ai-output" id="inc-text"></div>
+    </div>
+  </div>
+
+  <!-- INDUCTION -->
+  <div id="induction" class="section">
+    <div class="sec-hdr">
+      <div><h2>Induction Builder</h2><p>Site-specific safety induction briefing</p></div>
+      <button class="btn" onclick="showSec('home')">&larr; Home</button>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <div>
+          <label class="field-label">Regulatory framework</label>
+          <select class="field-select" id="ind-reg">
+            <optgroup label="United States — OSHA">
+              <option value="us_construction">US Construction</option>
+              <option value="us_agriculture">US Agriculture</option>
+              <option value="us_maritime">US Maritime</option>
+              <option value="us_general">US General Industry</option>
+            </optgroup>
+            <optgroup label="United Kingdom — HSE">
+              <option value="uk_construction">UK Construction</option>
+              <option value="uk_agriculture">UK Agriculture</option>
+              <option value="uk_maritime">UK Maritime</option>
+              <option value="uk_general">UK General Industry</option>
+            </optgroup>
+          </select>
+          <label class="field-label">Organisation name</label>
+          <input type="text" id="ind-org" placeholder="Company name" autocomplete="organization">
+          <label class="field-label">Site / workplace name</label>
+          <input type="text" id="ind-site" placeholder="Location name" autocomplete="off">
+          <label class="field-label">Responsible manager</label>
+          <input type="text" id="ind-mgr" placeholder="Name and title" autocomplete="name">
+          <label class="field-label">Emergency muster / assembly point</label>
+          <input type="text" id="ind-muster" placeholder="e.g. Main parking lot, Muster Station B" autocomplete="off">
+        </div>
+        <div>
+          <label class="field-label">Site address</label>
+          <input type="text" id="ind-addr" placeholder="Full address" autocomplete="street-address">
+          <label class="field-label">Nearest emergency facility</label>
+          <input type="text" id="ind-hosp" placeholder="Nearest hospital / ER / coast guard" autocomplete="off">
+          <label class="field-label">Site speed limit / access rules</label>
+          <input type="text" id="ind-speed" placeholder="e.g. 5 mph on site" autocomplete="off">
+          <label class="field-label">Key site-specific hazards</label>
+          <textarea id="ind-hazards" placeholder="List the main hazards specific to this location — e.g. live railway, overhead power lines, confined spaces, chemical storage, restricted areas..." style="min-height:80px;margin-bottom:0"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:12px" onclick="generateInduction()">Generate induction briefing &rarr;</button>
+    </div>
+    <div id="ind-out" style="display:none">
+      <div class="out-hdr"><h3>Induction briefing</h3><button class="copy-btn" onclick="copyOut('ind-text',this)">Copy to clipboard</button></div>
+      <div class="ai-output" id="ind-text"></div>
+    </div>
+  </div>
+
+  <!-- TOOLBOX -->
+  <div id="toolbox" class="section">
+    <div class="sec-hdr">
+      <div><h2>Toolbox Talk Generator</h2><p>Ready-to-deliver safety briefing scripts</p></div>
+      <button class="btn" onclick="showSec('home')">&larr; Home</button>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <div>
+          <label class="field-label">Regulatory framework &amp; industry</label>
+          <select class="field-select" id="tbx-reg" onchange="updateTbxTopics()">
+            <optgroup label="United States — OSHA">
+              <option value="us_construction">US Construction (OSHA 1926)</option>
+              <option value="us_agriculture">US Agriculture (OSHA 1928)</option>
+              <option value="us_maritime">US Maritime (OSHA 1915/1917/1918)</option>
+              <option value="us_general">US General Industry (OSHA 1910)</option>
+            </optgroup>
+            <optgroup label="United Kingdom — HSE">
+              <option value="uk_construction">UK Construction (CDM 2015)</option>
+              <option value="uk_agriculture">UK Agriculture (HSE)</option>
+              <option value="uk_maritime">UK Maritime (MCA/SOLAS)</option>
+              <option value="uk_general">UK General Industry (HSWA 1974)</option>
+            </optgroup>
+          </select>
+          <label class="field-label">Topic</label>
+          <select class="field-select" id="tbx-topic"><option value="">Select topic...</option></select>
+          <label class="field-label">Organisation / site</label>
+          <input type="text" id="tbx-org" placeholder="Company / site name" autocomplete="organization">
+        </div>
+        <div>
+          <label class="field-label">Presenter name</label>
+          <input type="text" id="tbx-presenter" placeholder="Name" autocomplete="name">
+          <label class="field-label">Audience</label>
+          <input type="text" id="tbx-audience" placeholder="e.g. All site workers, maintenance crew" autocomplete="off">
+          <label class="field-label">Recent incident / context (optional)</label>
+          <textarea id="tbx-ctx" placeholder="Reference a recent event to make the talk more relevant..." style="min-height:68px;margin-bottom:0"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:12px" onclick="generateToolbox()">Generate toolbox talk &rarr;</button>
+    </div>
+    <div id="tbx-out" style="display:none">
+      <div class="out-hdr"><h3>Toolbox talk script</h3><button class="copy-btn" onclick="copyOut('tbx-text',this)">Copy to clipboard</button></div>
+      <div class="ai-output" id="tbx-text"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong>SafetyPro Suite</strong> &mdash; AI-Powered Safety Management<br>
+  Content verified by a Safety Management Professional (SMP) &amp; Construction Health and Safety Technician (CHST)<br>
+  US Edition references OSHA 29 CFR standards &nbsp;|&nbsp; UK Edition references HSE / CDM 2015 / HSWA 1974<br>
+  Licensed for use by the purchasing organisation &nbsp;|&nbsp; Always review AI-generated documents before use
+</div>
+
+<script>
+var TASKS={
+us_construction:[["Roofing — Flat Roof (OSHA 1926.502)"],["Roofing — Pitched Roof & Shingles"],["Roofing — Metal Roof Systems"],["Masonry — Brickwork & Block Laying"],["Masonry — Stone & Tuckpointing"],["Concrete — Foundation & Footing Pours"],["Concrete — Structural Slabs & Decks"],["Concrete — Formwork & Shoring"],["Concrete — Pump Operations"],["Structural Steel — Erection (OSHA 1926 Subpart R)"],["Structural Steel — Bolting & Connections"],["Structural Steel — Metal Decking"],["Carpentry — Structural Framing"],["Carpentry — Rough & Finish Carpentry"],["Painting — Interior & Exterior"],["Painting — Spray Application"],["Painting — Industrial Coatings"],["Plastering & Drywall"],["Flooring — Hard Surface Installation"],["Flooring — Resilient & Carpet"],["Flooring — Concrete Topping & Grout"],["Mechanical — HVAC Installation"],["Mechanical — Plumbing & Piping"],["Mechanical — Fire Suppression Systems"],["Mechanical — Process Piping"],["Electrical — Rough-In Wiring (OSHA 1926 Subpart K)"],["Electrical — Finish & Panel Work"],["Electrical — High Voltage Work"],["Electrical — Solar PV Installation"],["Excavation & Trenching (OSHA 1926 Subpart P)"],["Groundwork — Drainage & Utilities"],["Groundwork — Piling & Deep Foundation"],["Groundwork — Soil Remediation"],["Demolition — Interior Selective (OSHA 1926 Subpart T)"],["Demolition — Structural"],["Demolition — Asbestos Abatement"],["Scaffolding — Supported (OSHA 1926.451)"],["Scaffolding — Suspended"],["Work at Height — Aerial Lift / MEWP"],["Work at Height — Rope Access"],["Crane — Mobile Crane Operations (OSHA 1926 Subpart CC)"],["Crane — Tower Crane"],["Rigging — Material Lifting"],["Traffic Control — Work Zone (MUTCD)"],["Confined Space Entry (OSHA 1926.1201)"],["Hot Work — Welding & Cutting (OSHA 1926.352)"],["Hot Work — Grinding & Brazing"],["Landscaping & Site Work"],["Glazing & Curtain Wall"],["Waterproofing & Below-Grade"],["Insulation — Thermal & Acoustic"],["Exterior Cladding & Facade"],["Road & Highway Construction"],["Underground Utilities — Gas & Electric"],["General Construction Activities"]],
+us_agriculture:[["Tractor & Farm Equipment Operation (OSHA 1928)"],["Combine Harvester Operations"],["Pesticide & Herbicide Application (EPA/OSHA)"],["Fertiliser Application — Solid & Liquid"],["Livestock Handling — Cattle"],["Livestock Handling — Swine"],["Livestock Handling — Poultry"],["Grain Storage & Auger Operations"],["Manure & Slurry Handling"],["Irrigation System Operation"],["Chainsaw & Tree Removal"],["Fencing & Post Installation"],["Agricultural Chemical Storage"],["Farm Building Construction & Repair"],["Overhead Power Line Proximity Work"],["Manual Handling — Produce & Feed"],["ATV & Utility Vehicle Operations"],["Aquaculture / Fish Farm Operations"],["Greenhouse & Horticultural Operations"],["Grain Bin Entry (Confined Space)"],["Ditch & Drainage Maintenance"],["Crop Harvesting — Hand Harvest"]],
+us_maritime:[["Vessel Mooring & Line Handling (OSHA 1917/1918)"],["Cargo Handling — General (OSHA 1918)"],["Cargo Handling — Bulk Cargo"],["Cargo Handling — Containers"],["Cargo Handling — Hazardous Materials (IMDG/DOT)"],["Confined Space Entry — Vessel Tanks (OSHA 1915.12)"],["Work at Height — Masts & Aloft"],["Work at Height — Gangways"],["Hot Work on Vessel (OSHA 1915.51)"],["Engine Room & Machinery Operations"],["Bunkering Operations"],["Anchor Handling"],["Man Overboard Recovery"],["Lifeboat Drill & Launch"],["Diving Support Operations (OSHA 1910.401)"],["Offshore Personnel Transfer"],["Shipboard Firefighting"],["Ro-Ro Vehicle Deck Operations"],["Crane & Derrick Operations (OSHA 1918.55)"],["Commercial Fishing — Net Hauling"],["Vessel Dry Dock Operations"],["Hull Painting & Blasting"],["Survey & ROV Operations"]],
+us_general:[["Machine Guarding (OSHA 1910.212)"],["Lockout / Tagout — LOTO (OSHA 1910.147)"],["Forklift / Powered Industrial Truck (OSHA 1910.178)"],["Overhead Crane & Hoist (OSHA 1910.179)"],["Confined Space Entry (OSHA 1910.146)"],["Hazardous Chemical Handling (OSHA HazCom 1910.1200)"],["Compressed Gas Cylinder Handling (OSHA 1910.101)"],["Electrical Safety — NFPA 70E / OSHA 1910.333"],["Hot Work — Welding & Cutting (OSHA 1910.252)"],["Work at Height — Industrial"],["Manual Handling & Ergonomics"],["Fire Prevention & Response (OSHA 1910.157)"],["Hazardous Waste Handling (RCRA / OSHA 1910.120)"],["Industrial Spray Painting (OSHA 1910.94)"],["Laser Safety (ANSI Z136)"],["Powered Platform Operations (OSHA 1910.66)"],["Walking-Working Surfaces (OSHA 1910 Subpart D)"],["Noise & Hearing Conservation (OSHA 1910.95)"],["Respiratory Protection (OSHA 1910.134)"],["Food Processing Safety"],["Cold Storage Operations"],["Industrial Roof Access"],["Pressure Vessel Operations (OSHA 1910.169)"],["Loading Dock & Truck Operations"],["Office & General Workplace Safety (OSHA 1910)"],["Warehouse Racking Safety (ANSI RMI)"],["Laboratory Chemical Safety (OSHA 1910.1450)"],["Healthcare — Patient Handling"],["Utilities — Electrical Transmission"],["Emergency Generator Operations"]],
+uk_construction:[["Roofing — Flat Roof Installation"],["Roofing — Pitched Roof & Tiling"],["Roofing — Repair & Maintenance"],["Masonry — Brickwork & Blockwork"],["Masonry — Stone & Tuckpointing"],["Concrete — Foundation Pours"],["Concrete — Structural Slabs"],["Concrete — Formwork & Falsework"],["Structural Steel — Erection"],["Structural Steel — Connections & Bolting"],["Carpentry — Structural Timber Frame"],["Carpentry — First & Second Fix"],["Painting — Interior & Exterior"],["Painting — Industrial Coatings"],["Plastering & Rendering"],["Flooring — Hard, Soft & Resin"],["Mechanical — Heating, Plumbing & HVAC"],["Mechanical — Fire Suppression Systems"],["Electrical — First Fix & Second Fix"],["Electrical — HV/LV Switchgear"],["Electrical — Solar PV Installation"],["Excavation & Trenching"],["Groundworks — Drainage & Piling"],["Demolition — Soft Strip & Structural"],["Demolition — Asbestos Removal (Licensed)"],["Scaffolding — Erection & Dismantling"],["Working at Height — MEWP Operations"],["Working at Height — Rope Access"],["Lifting Operations — Mobile Crane"],["Lifting Operations — Tower Crane"],["Traffic Management — Highway"],["Confined Space Entry"],["Hot Works — Welding & Cutting"],["Landscaping & Hard Landscaping"],["Glazing & Curtain Walling"],["Waterproofing & Tanking"],["External Cladding & Rainscreen"],["Road & Highway Works"],["Railway & Trackside Works"],["General Construction Activities"]],
+uk_agriculture:[["Tractor Operations — Field & Road"],["Combine Harvester Operations"],["Spraying — Arable Crop"],["Pesticide & Agrochemical Handling"],["Fertiliser Application"],["Slurry & Manure Handling"],["Livestock Handling — Cattle"],["Livestock Handling — Sheep & Pigs"],["Livestock Handling — Poultry"],["Grain Storage & Drying"],["Chainsaw Operations"],["Farm Building Construction & Repair"],["ATV & Quad Bike Operations"],["Irrigation Operations"],["Confined Space — Grain Stores & Pits"],["Manual Handling — Feed & Produce"],["Agri-Chemical Storage"],["Overhead Line Proximity Work"],["Fencing & Post Driving"],["Ditch & Watercourse Maintenance"]],
+uk_maritime:[["Vessel Mooring & Unmooring"],["Cargo Handling — General & Containers"],["Cargo Handling — Bulk & Hazardous Goods"],["Confined Space Entry — Vessel Tanks"],["Working at Height — Masts & Rigging"],["Hot Works — Vessel Repair"],["Engine Room Operations"],["Bunkering Operations"],["Anchor Handling"],["Man Overboard Recovery"],["Lifeboat & Rescue Boat Drills"],["Offshore Personnel Transfer"],["Shipboard Firefighting"],["Ro-Ro Vehicle Deck Operations"],["Crane & Derrick Operations"],["Commercial Fishing — Net & Pot Hauling"],["Vessel Dry Docking"],["Hull Painting & Preservation"],["Survey & ROV Operations"]],
+uk_general:[["Machine Guarding & Operation (PUWER)"],["Lockout / Tagout — Isolation Procedures"],["Forklift Truck Operations (RTITB/ITSSAR)"],["Overhead Crane Operations (LOLER)"],["Confined Space Entry"],["Hazardous Chemical Handling (COSHH)"],["Compressed Gas Cylinder Handling"],["Electrical — Permit to Work"],["Hot Works — Welding & Cutting"],["Working at Height — Industrial"],["Manual Handling"],["Fire Prevention & Response"],["Hazardous Waste Disposal"],["Industrial Spray Painting"],["Dust & Fume — LEV Operation"],["Noise & Vibration Control"],["Pressure Systems — Operation"],["Loading Bay & Dock Operations"],["Office & DSE / Lone Worker Safety"],["Warehouse Racking Inspection"],["Laboratory Safety (COSHH)"],["Healthcare — Patient Handling"],["Food Processing Safety"],["Cold Store Operations"],["Utilities — Gas & Electrical Network"]]
+};
+
+var TBX={
+us_construction:["Fall protection (OSHA 1926.502)","Excavation and trenching safety","Struck-by and caught-in hazards","Electrical safety and arc flash","Hot work fire prevention","HAZCOM and chemical safety","PPE selection and use","Working in extreme heat (OSHA Heat)","Near-miss reporting","Scaffold safety (OSHA 1926.451)","Crane and rigging safety","Silica dust control (OSHA 1926.1153)","Ladder safety","Confined space awareness","Toolbox talk: Emergency action plan"],
+us_agriculture:["Tractor rollover prevention (ROPS)","Pesticide safety and PPE","Grain bin entry hazards","Livestock handling safety","Heat illness prevention (OSHA)","Machinery guarding on farm","Working near power lines","ATV and UTV safety","Chemical storage and HAZCOM","Noise exposure on farm","Working alone — check-in procedures","Fire safety in farm buildings","Manual handling — back safety","Chainsaw safety","Child safety on farm"],
+us_maritime:["Man overboard prevention","Permit to work — ship operations","Enclosed space entry hazards","Shipboard fire prevention","Fatigue and watchkeeping","Working at height on vessels","Crane and rigging — marine","Hazardous cargo awareness","PPE — marine environment","Emergency muster and abandon ship","Slips, trips and falls on deck","Working in severe weather","HAZCOM on board","Lifeboat readiness","Drug and alcohol — maritime policy"],
+us_general:["Lockout/tagout (OSHA 1910.147)","Machine guarding awareness","Forklift safety (OSHA 1910.178)","Walking-working surfaces","Manual handling and ergonomics","Fire safety and evacuation","HAZCOM — right to know","PPE selection and use","Near-miss and hazard reporting","Electrical safety awareness","Slips, trips and falls","Hearing conservation (OSHA 1910.95)","Workplace violence prevention","Respiratory protection","Heat illness prevention"],
+uk_construction:["Falls from height (WAH Regs 2005)","Excavation safety","Plant and vehicle segregation","Electrical safety on site","Fire prevention and hot works","COSHH and hazardous substances","Manual handling and HAV","PPE — correct use and maintenance","Near-miss reporting","Scaffold inspection","Asbestos awareness","Traffic management","Working in adverse weather","Welfare and occupational health","Subcontractor safety briefing"],
+uk_agriculture:["Tractor and machinery safety","Pesticide and agrochemical safety","Livestock handling","Overhead power lines on farm","Working alone on farm","Slurry and confined spaces","Manual handling in agriculture","Chainsaw safety","ATV and quad bike safety","Child safety on farms","Fire safety in farm buildings","Chemical storage and COSHH","Grain auger safety","Working at height on farm","Road safety with farm vehicles"],
+uk_maritime:["Man overboard prevention","Permit to work systems","Confined space entry on vessels","Fire prevention at sea","PPE — marine environment","Fatigue and watchkeeping","Working at height — aloft","Safe use of lifting equipment","Chemical cargo awareness","Emergency muster and abandon ship","Slips, trips and falls on deck","Working in extreme weather","COSHH on board","Lifeboat readiness","Drug and alcohol policy"],
+uk_general:["Lockout/tagout — isolation procedure","Machine guarding (PUWER)","Forklift safety","Working at height","Manual handling technique","Fire safety and evacuation","COSHH — chemical safety","PPE selection and use","Near-miss reporting culture","Electrical safety awareness","Slips, trips and falls","Noise and hearing protection","Stress and mental health","Violence and aggression","Display screen equipment (DSE)"]
+};
+
+var REGS={
+us_construction:"OSHA 29 CFR Part 1926 (Construction), OSHA Subpart M (Fall Protection), Subpart P (Excavations), Subpart Q (Concrete), Subpart R (Steel Erection), Subpart K (Electrical), Subpart CC (Cranes), ANSI/ASSP Z359 (Fall Protection), NFPA 70E",
+us_agriculture:"OSHA 29 CFR Part 1928 (Agriculture), EPA Worker Protection Standard (WPS), ANSI/ASABE standards, OSHA Heat Illness Prevention, OSHA Hazard Communication (HazCom) 1910.1200",
+us_maritime:"OSHA 29 CFR Part 1915 (Shipyard), Part 1917 (Marine Terminals), Part 1918 (Longshoring), USCG regulations, SOLAS, STCW, IMO codes, MARPOL",
+us_general:"OSHA 29 CFR Part 1910 (General Industry), NFPA 70E (Electrical), ANSI Z10 (Safety Management), OSHA HazCom 1910.1200, OSHA PSM 1910.119, OSHA Respiratory Protection 1910.134, OSHA Noise 1910.95, OSHA LOTO 1910.147",
+uk_construction:"CDM Regulations 2015, Work at Height Regulations 2005, COSHH Regulations 2002, LOLER 1998, PUWER 1998, Manual Handling Regulations 1992, Control of Noise at Work Regulations 2005, Health and Safety at Work Act 1974, Construction (Design and Management) Regulations 2015",
+uk_agriculture:"Health and Safety at Work Act 1974, PUWER 1998, COSHH 2002, Manual Handling Regulations 1992, Confined Spaces Regulations 1997, Pesticides Regulations 2011, Health and Safety (First Aid) Regulations 1981, Agriculture (Tractor Cabs) Regulations 1974",
+uk_maritime:"Merchant Shipping Act 1995, SOLAS Convention, MLC 2006, ISM Code, STCW Convention, Confined Spaces Regulations 1997, LOLER 1998, Maritime and Coastguard Agency (MCA) guidance, MGN notices",
+uk_general:"Health and Safety at Work Act 1974, PUWER 1998, COSHH 2002, Manual Handling Regulations 1992, Work at Height Regulations 2005, Control of Noise at Work Regulations 2005, Regulatory Reform (Fire Safety) Order 2005, Workplace (Health Safety and Welfare) Regulations 1992"
+};
+
+var AUDIT_DATA={
+us_construction:[
+{name:"Fall protection",items:[{t:"Fall protection plan in place (OSHA 1926.502)",c:true},{t:"Guardrail systems ≥42\" at all open sides >6ft",c:true},{t:"Personal fall arrest systems inspected and worn",c:true},{t:"Safety net systems installed where required",c:true},{t:"Covers on floor holes — secured and labeled",c:true},{t:"Leading edge work — fall protection system in use",c:true},{t:"Ladder safety — extension ladders 3ft above landing",c:false},{t:"Scaffold — guardrails on all open sides",c:true},{t:"MEWP — harness worn, gate closed",c:true},{t:"Hole covers marked 'HOLE' or 'COVER'",c:false}]},
+{name:"Excavations & trenching",items:[{t:"Competent person inspects daily (OSHA 1926.651)",c:true},{t:"Cave-in protection: sloping, shoring or shield",c:true},{t:"Underground utilities located before digging",c:true},{t:"Spoil stored 2ft+ from edge",c:false},{t:"Safe means of egress every 25ft of trench",c:true},{t:"Barriers around excavations",c:true},{t:"Water removal equipment on standby",c:false},{t:"Confined space classification assessed if applicable",c:true},{t:"Structural stability of adjacent structures assessed",c:true},{t:"Employees clear when equipment is operating",c:true}]},
+{name:"Electrical safety",items:[{t:"GFCI protection on all 120V 15/20A temporary wiring",c:true},{t:"Assured Equipment Grounding Conductor Program or GFCI",c:true},{t:"No damaged cords, tools or equipment in use",c:true},{t:"Lockout/Tagout procedures followed (1926.417)",c:true},{t:"Safe clearance from overhead power lines maintained",c:true},{t:"Temporary wiring meets NEC requirements",c:false},{t:"Electrical panels — clear 3ft work space maintained",c:false},{t:"Extension cords — proper gauge, 3-prong",c:false},{t:"Energized work permit for live electrical work",c:true},{t:"Arc flash hazard labeling on panels",c:false}]},
+{name:"Cranes & rigging",items:[{t:"Crane inspections current — annual + monthly + daily",c:true},{t:"Operator certified (CCO or equivalent)",c:true},{t:"Lift plan for critical/complex lifts",c:true},{t:"Rigging hardware inspected — hooks, slings, shackles",c:true},{t:"Load not exceeding rated capacity",c:true},{t:"Swing radius barricaded",c:true},{t:"Powerline clearance maintained (1926.1408)",c:true},{t:"Hand signals / radio communication established",c:false},{t:"Tag lines used on all suspended loads",c:false},{t:"No personnel under suspended loads",c:true}]},
+{name:"PPE & hazard comm.",items:[{t:"Hard hats worn in required areas",c:true},{t:"Safety glasses / face shields in use",c:true},{t:"High-visibility vests worn near traffic/equipment",c:true},{t:"Foot protection — steel-toe boots worn",c:true},{t:"Hearing protection in noise hazard areas",c:false},{t:"Safety Data Sheets (SDS) available on site",c:true},{t:"HazCom labels on all chemical containers",c:true},{t:"Workers trained on chemicals used (Right to Know)",c:true},{t:"PPE assessed and documented",c:false},{t:"Respiratory protection — fit tested, NIOSH approved",c:false}]},
+{name:"Housekeeping & fire",items:[{t:"Passageways, stairways and walkways clear",c:true},{t:"Combustible debris removed / controlled",c:true},{t:"Fire extinguishers within 100ft (Class A) or 50ft (Class B)",c:true},{t:"Fire extinguishers inspected monthly",c:true},{t:"Hot work permit issued for welding/cutting",c:true},{t:"Flammable liquids — approved containers, stored safely",c:true},{t:"No smoking in prohibited areas",c:false},{t:"Emergency action plan posted and communicated",c:true},{t:"First aid kit stocked and accessible",c:true},{t:"Eyewash station where chemicals used",c:false}]},
+{name:"Scaffolding",items:[{t:"Scaffold erected by competent person",c:true},{t:"Capacity posted — 4:1 safety factor minimum",c:true},{t:"Guardrails — top rail 38-45\", mid-rail, toe board",c:true},{t:"Access — ladders, stairways or ramps",c:true},{t:"Fully planked — no gaps >1\"",c:true},{t:"Mudsills and base plates on all uprights",c:true},{t:"Ties and bracing per manufacturer specs",c:false},{t:"Overhead protection where workers pass below",c:false},{t:"Scaffold tagged — inspected before each shift",c:true},{t:"No overloading — tools/materials only as needed",c:false}]},
+{name:"Confined spaces",items:[{t:"Permit-required confined spaces identified and posted",c:true},{t:"Entry permits issued and signed",c:true},{t:"Atmospheric testing — O2, flammable, toxic (pre-entry)",c:true},{t:"Continuous monitoring during entry",c:true},{t:"Attendant stationed outside at all times",c:true},{t:"Rescue equipment on standby",c:true},{t:"Entrants trained on PRCS procedures",c:true},{t:"Non-entry rescue method identified",c:true},{t:"Forced air ventilation provided",c:false},{t:"Permit posted at entry point",c:false}]}
+],
+us_general:[
+{name:"Machine guarding",items:[{t:"All machine guards in place and functioning (1910.212)",c:true},{t:"Point-of-operation guards on all applicable machines",c:true},{t:"E-stops functional, red, accessible, labeled",c:true},{t:"LOTO program documented — 1910.147",c:true},{t:"LOTO devices available for all energy sources",c:true},{t:"Authorized employees trained on LOTO",c:true},{t:"Periodic inspections of LOTO procedures (annual)",c:true},{t:"Machine-specific LOTO procedures posted",c:false},{t:"Pre-use checks completed",c:false},{t:"Defect reporting and tagging system in use",c:true}]},
+{name:"Walking/working surfaces",items:[{t:"Floors clean, dry and in good repair (1910.22)",c:true},{t:"Aisles marked and kept clear",c:true},{t:"Fixed ladders — cages/safety systems where required",c:false},{t:"Stairways — handrails on all stairs >4 risers",c:true},{t:"Dock boards / bridge plates — secured",c:false},{t:"Open-sided floors — guarded 4ft+ (1910.23)",c:true},{t:"Wet floors — warning signs and slip-resistant mats",c:true},{t:"Loading dock edges — chains or barriers when open",c:true},{t:"Elevated work surfaces — 4:1 safety factor",c:false},{t:"Proper housekeeping maintained throughout",c:false}]},
+{name:"Hazard communication",items:[{t:"SDS available for all hazardous chemicals (1910.1200)",c:true},{t:"All containers labeled — identity and hazard",c:true},{t:"GHS-compliant labels on workplace containers",c:true},{t:"Workers trained on HazCom — documented",c:true},{t:"Written HazCom program available",c:true},{t:"Chemical inventory current",c:false},{t:"Incompatible chemicals segregated",c:true},{t:"Flammables stored in approved cabinets",c:true},{t:"Secondary containment for liquid hazardous materials",c:false},{t:"Spill response kit available",c:true}]},
+{name:"Fire safety",items:[{t:"Fire extinguishers — monthly inspections, annual service",c:true},{t:"Portable extinguishers within 75ft (Class A) or 50ft (B/C)",c:true},{t:"Emergency action plan — written and communicated",c:true},{t:"Fire drills conducted",c:false},{t:"Sprinkler system unobstructed — 18\" clearance",c:true},{t:"Fire doors not blocked or propped open",c:true},{t:"Exit signs illuminated, exits unobstructed",c:true},{t:"Flammable storage area — approved containers, bonding/grounding",c:true},{t:"Hot work permit program in operation",c:true},{t:"Fire alarm tested regularly — records kept",c:false}]},
+{name:"PPE program",items:[{t:"Written PPE program — hazard assessment documented",c:true},{t:"PPE hazard assessments certified",c:true},{t:"Eye/face protection — ANSI Z87.1",c:true},{t:"Hearing protection — NRR appropriate for exposure",c:false},{t:"Respiratory protection — written program, fit test",c:false},{t:"Hard hats — ANSI Z89.1 — where overhead hazards",c:true},{t:"Foot protection — ANSI Z41 where required",c:false},{t:"Hand protection — selected for chemical/physical hazard",c:false},{t:"Workers trained on PPE use, care, limitations",c:true},{t:"Defective PPE removed from service",c:true}]},
+{name:"Electrical safety",items:[{t:"Panel boards — covers in place, labeled",c:true},{t:"Electrical equipment — no exposed live parts",c:true},{t:"GFCI on all 120V outlets in wet/damp locations",c:true},{t:"Extension cords — temporary use only, proper gauge",c:false},{t:"NFPA 70E — arc flash analysis current",c:false},{t:"PPE for energized work — arc-rated",c:false},{t:"Qualified persons only for electrical work",c:true},{t:"Safety signs on electrical hazards",c:false},{t:"Breakers labeled accurately",c:false},{t:"Electrical rooms — clear, secured, no storage",c:true}]},
+{name:"Ergonomics & MH",items:[{t:"MSD hazards assessed — lifting, pushing, repetition",c:false},{t:"Material handling aids available — carts, hoists",c:false},{t:"Lifting training provided to workers",c:false},{t:"Ergonomic workstation assessments (DSE users)",c:false},{t:"Job rotation for high-repetition tasks",c:false},{t:"Rest breaks for physically demanding tasks",c:false},{t:"Early symptom reporting encouraged",c:false},{t:"MSD incident rates tracked",c:false},{t:"Ergonomics program in place",c:false},{t:"Modified duty / return to work program",c:false}]},
+{name:"Emergency preparedness",items:[{t:"Emergency action plan documented (1910.38)",c:true},{t:"Emergency exits marked and unobstructed",c:true},{t:"Assembly areas designated and communicated",c:true},{t:"Emergency contacts posted",c:true},{t:"First aid — trained first aider and supplies",c:true},{t:"AED available and staff trained (where applicable)",c:false},{t:"Spill response plan and materials available",c:true},{t:"Emergency drills conducted and recorded",c:false},{t:"Incident reporting procedure known by all",c:true},{t:"OSHA 300 log maintained and posted Feb–Apr",c:true}]}
+],
+us_agriculture:[
+{name:"Machinery & vehicles",items:[{t:"ROPS on all tractors >20HP (OSHA 1928.51)",c:true},{t:"Seat belts on all ROPS-equipped tractors",c:true},{t:"PTO guards in place on all power shafts",c:true},{t:"Pre-operation checks on all machinery",c:true},{t:"Operators trained on each piece of equipment",c:true},{t:"Equipment stored safely when not in use",c:false},{t:"Road lighting and SMV emblems on slow vehicles",c:true},{t:"Overhead power line clearance assessed",c:true},{t:"Machinery lockout before maintenance",c:true},{t:"Children excluded from hazardous work areas",c:true}]},
+{name:"Chemical safety",items:[{t:"WPS Worker Protection Standard compliance",c:true},{t:"Pesticide labels and SDS available",c:true},{t:"Handlers trained on pesticide safety",c:true},{t:"PPE provided for pesticide application",c:true},{t:"Chemical store — secured, ventilated, labeled",c:true},{t:"Spill response kit in chemical storage area",c:false},{t:"Empty containers disposed correctly",c:true},{t:"Restricted-entry intervals (REI) posted",c:true},{t:"Decontamination supplies at application sites",c:false},{t:"Emergency contact for poisoning posted",c:true}]},
+{name:"Grain & confined spaces",items:[{t:"Grain bin entry permit system in place",c:true},{t:"Atmospheric testing before bin entry",c:true},{c:true,t:"Rescue equipment available for bin entry"},{t:"No solo entry into grain storage structures",c:true},{t:"Lockout on all grain-moving equipment before entry",c:true},{t:"Workers trained on grain bin hazards",c:true},{t:"Engulfment hazard warnings posted",c:true},{t:"Buddy system for all confined space tasks",c:true},{t:"Emergency plan for entrapment",c:true},{t:"Grain bin confined space register",c:false}]},
+{name:"General farm safety",items:[{t:"First aid kit available and stocked",c:true},{t:"Emergency contacts and nearest ER posted",c:true},{t:"Drinking water available in field",c:true},{t:"Heat illness prevention plan (OSHA Heat)",c:true},{t:"Shade and rest area available in hot conditions",c:true},{t:"Induction for new and seasonal workers",c:true},{t:"Young worker (<18) restrictions observed (FLSA/OSHA)",c:true},{t:"Fire extinguishers in machine shop/chemical store",c:true},{t:"Electrical safety — GFCIs on outdoor outlets",c:false},{t:"Near-miss reporting system in use",c:true}]}
+],
+us_maritime:[
+{name:"Deck & cargo safety",items:[{t:"Personal protective equipment worn on deck",c:true},{t:"Lifejackets accessible and inspected",c:true},{t:"Lifebuoys positioned at working areas",c:true},{t:"Guardrails / bulwarks intact",c:true},{t:"Gangway — safety net, chains, lighting",c:true},{t:"Permit to work system in operation",c:true},{t:"Cargo gear — annual inspection current",c:true},{t:"Lifting plan for all significant lifts",c:true},{t:"Rigging hardware inspected",c:true},{t:"Pre-task safety briefing conducted",c:false}]},
+{name:"Confined spaces (1915.12)",items:[{t:"Confined spaces identified and labeled",c:true},{t:"Entry permits issued and posted",c:true},{t:"Atmospheric testing — O2, flammable, H2S",c:true},{t:"Continuous monitoring during entry",c:true},{t:"Attendant stationed outside",c:true},{t:"Rescue equipment on standby",c:true},{t:"Ventilation provided",c:true},{t:"PRCS trained entrants only",c:true},{t:"Non-entry rescue system in place",c:true},{t:"Employer notified of all entries",c:false}]},
+{name:"Fire prevention (1915.51)",items:[{t:"Hot work permit issued",c:true},{t:"Fire watch in place during and after hot work",c:true},{t:"Portable extinguishers accessible",c:true},{t:"Fire detection systems operational",c:true},{t:"Flammables stored in approved locations",c:true},{t:"Muster list current and posted",c:true},{t:"Fire drill records current",c:true},{t:"Escape routes unobstructed",c:true},{t:"Smoking policy enforced",c:false},{t:"Fire training records up to date",c:false}]},
+{name:"Crew welfare",items:[{t:"Medical supplies — USCG / OSHA compliant",c:true},{t:"First aid trained crew member on board",c:true},{t:"Rest hours records maintained — MLC compliance",c:true},{t:"Potable water adequate",c:true},{t:"Drug and alcohol policy communicated",c:true},{t:"Fatigue management plan in place",c:true},{t:"Emergency contacts posted",c:true},{t:"OSHA 300 log / maritime incident log maintained",c:true},{t:"Mental health resources available",c:false},{t:"Harassment prevention policy posted",c:false}]}
+],
+uk_construction:[
+{name:"General site setup",items:[{t:"Hoarding and site boundary demarcated (CDM 2015)",c:true},{t:"Site entrance controlled and signed",c:true},{t:"Pedestrian access segregated from plant routes",c:true},{t:"Site induction records up to date",c:true},{t:"Emergency procedures displayed and briefed",c:true},{t:"Welfare: toilets, washing, rest area adequate",c:false},{t:"Drinking water available and labelled",c:true},{t:"First aid: kit stocked, aider named and available",c:true},{t:"Traffic management plan in place",c:true},{t:"Construction Phase Plan available on site",c:true}]},
+{name:"Working at height",items:[{t:"Scaffold inspection tag current (WAH Regs 2005)",c:true},{t:"Edge protection at all open edges >2m",c:true},{t:"Guard rails, mid-rails and toe boards fitted",c:true},{t:"Access ladders secured, correct angle",c:false},{t:"MEWP pre-use inspections completed daily",c:true},{t:"MEWP operators hold valid IPAF licence",c:true},{t:"Harness/fall arrest inspected and worn correctly",c:true},{t:"Exclusion zones and debris netting in place",c:true},{t:"RAMS in place for all WAH activities",c:true},{t:"Rescue plan for fall arrest in place",c:true}]},
+{name:"Excavations",items:[{t:"Permit to dig in place (CDM / HSE guidance)",c:true},{t:"CAT scan completed before digging",c:true},{t:"Support, battering or benching in place",c:true},{t:"Competent person inspection each shift",c:true},{t:"Barriers minimum 600mm from edge",c:true},{t:"Spoil stored minimum 1m from edge",c:false},{t:"Plant exclusion zones established",c:true},{t:"Emergency plan for collapse in place",c:true},{t:"Groundwater controls in place",c:false},{t:"Underground service drawings reviewed",c:true}]},
+{name:"Plant & machinery",items:[{t:"Pre-use inspection records completed (PUWER)",c:true},{t:"Operators hold valid CPCS/NPORS cards",c:true},{t:"Exclusion zones around operating plant",c:true},{t:"Banksman for all reversing operations",c:true},{t:"Seatbelts fitted and worn in plant cabs",c:true},{t:"LOLER thorough examination in date",c:true},{t:"Lifting plan for all lifting operations",c:true},{t:"Overhead power lines identified and controlled",c:true},{t:"HAV assessments in place",c:false},{t:"Defect reporting system in operation",c:false}]},
+{name:"Electrical & fire",items:[{t:"110V tools in use on site (not 230V)",c:true},{t:"Equipment PAT tested and in date",c:true},{t:"RCD protection on all equipment",c:true},{t:"Hot works permit system in operation",c:true},{t:"Fire extinguishers in place, correct type, in date",c:true},{t:"Assembly point signed and communicated",c:true},{t:"Escape routes clear and unobstructed",c:true},{t:"Flammable materials stored correctly",c:true},{t:"Distribution boards secured and weatherproof",c:true},{t:"No DIY wiring or damaged cables observed",c:true}]},
+{name:"COSHH & health",items:[{t:"COSHH assessments in place (COSHH Regs 2002)",c:true},{t:"Safety Data Sheets available on site",c:true},{t:"RPE face fit tested",c:true},{t:"Silica dust controls (wet cutting / LEV)",c:true},{t:"Asbestos register reviewed (CAR 2012)",c:true},{t:"Noise assessments and hearing protection",c:true},{t:"HAV daily exposure tracked per operative",c:false},{t:"Health surveillance programme in place",c:false},{t:"Drug and alcohol policy communicated",c:true},{t:"RIDDOR records maintained",c:true}]},
+{name:"Welfare & subcontractors",items:[{t:"Adequate toilets (minimum 1 per 25 workers)",c:true},{t:"Washing facilities with hot and cold water",c:true},{t:"Rest area heated and maintained",c:true},{t:"Accident book (F2508) available on site",c:true},{t:"All subcontractors inducted before starting",c:true},{t:"RAMS received and reviewed before work",c:true},{t:"Subcontractor insurance certificates available",c:true},{t:"Competency cards checked (CSCS/CPCS)",c:true},{t:"Waste transfer notes available",c:false},{t:"Statutory notices displayed",c:false}]}
+],
+uk_agriculture:[
+{name:"Machinery & vehicles",items:[{t:"Pre-use checks on all machinery completed (PUWER)",c:true},{t:"Operators trained and authorised for each machine",c:true},{t:"Guards in place on all PTO shafts",c:true},{t:"Machinery maintained — service records kept",c:false},{t:"Children excluded from work areas",c:true},{t:"Road safety — lights, reflectors, SMV sign",c:true},{t:"Overhead line risks assessed and controlled",c:true},{t:"Machinery locked out before maintenance",c:true},{t:"Mobile phone use prohibited while operating",c:false},{t:"ATV/quad bike — operator trained, helmet worn",c:true}]},
+{name:"Chemicals & COSHH",items:[{t:"COSHH assessments for all agri-chemicals",c:true},{t:"Safety Data Sheets available on farm",c:true},{t:"Chemical store — secure, ventilated, bunded",c:true},{t:"PPE provided and worn for chemical tasks",c:true},{t:"Sprayer operator certificates current (PA1/PA2)",c:true},{t:"Pesticide application records maintained",c:false},{t:"Empty containers disposed correctly",c:true},{t:"Spill kit in chemical store",c:false},{t:"Watercourse protection measures in place",c:true},{t:"Biological hazards assessed (Weil's, Orf etc.)",c:false}]},
+{name:"Livestock & confined spaces",items:[{t:"Adequate livestock handling facilities",c:true},{t:"Workers trained in livestock handling",c:true},{t:"Bull/ram/boar risk assessment in place",c:true},{t:"Visitors excluded from active livestock areas",c:true},{t:"Slurry tanks — exclusion zone and signs",c:true},{t:"Confined space permit system in place",c:true},{t:"Atmospheric testing equipment available",c:true},{t:"No solo entry into confined spaces",c:true},{t:"Rescue equipment on standby for CS entry",c:true},{t:"Grain stores — no entry while grain is moving",c:true}]},
+{name:"General farm safety",items:[{t:"First aid kit stocked and accessible (H&S First Aid Regs)",c:true},{t:"First aider trained and available on farm",c:true},{t:"Lone worker check-in procedure in place",c:true},{t:"Induction for new and seasonal workers",c:true},{t:"Young worker (<18) risk assessments done",c:true},{t:"Fire risk assessment for farm buildings",c:true},{t:"Drinking water available in field/buildings",c:true},{t:"Welfare/sanitary facilities adequate",c:false},{t:"Near-miss reporting system in use",c:true},{t:"RIDDOR reportable incidents reported to HSE",c:true}]}
+],
+uk_maritime:[
+{name:"Deck & cargo safety",items:[{t:"Guardrails and bulwarks intact and secure",c:true},{t:"Non-slip surfaces maintained on deck",c:true},{t:"Deck lighting adequate",c:true},{t:"Lifejackets accessible and inspected",c:true},{t:"Lifebuoys positioned and ready",c:true},{t:"Gangway properly secured, net fitted",c:true},{t:"Permit to work system operating (ISM Code)",c:true},{t:"Lifting equipment LOLER thorough exam in date",c:true},{t:"Lifting plan for all significant lifts",c:true},{t:"Pre-task safety briefings delivered",c:false}]},
+{name:"Confined spaces & fire",items:[{t:"Enclosed space register maintained (MCA guidance)",c:true},{t:"Permit to enter system in place",c:true},{t:"Atmospheric testing before and during entry",c:true},{t:"Rescue equipment on standby",c:true},{t:"Entry watch maintained",c:true},{t:"Fire detection systems operational",c:true},{t:"Fixed suppression systems serviceable",c:true},{t:"Extinguishers inspected and in date",c:true},{t:"Hot works permit system operating",c:true},{t:"Fire and abandon ship drills within schedule",c:true}]},
+{name:"Navigation & welfare",items:[{t:"Rest hour records maintained (MLC 2006)",c:true},{t:"Watch schedules compliant with STCW",c:true},{t:"GMDSS equipment operational",c:true},{t:"Muster list posted and current (SOLAS)",c:true},{t:"Chart corrections up to date",c:true},{t:"COLREGS — lights and shapes correct",c:true},{t:"Medical supplies SOLAS compliant",c:true},{t:"Drug and alcohol policy communicated",c:true},{t:"Mental health resources available",c:false},{t:"Emergency steering tested",c:false}]}
+],
+uk_general:[
+{name:"Machine safety",items:[{t:"All machine guards in place and secured (PUWER 1998)",c:true},{t:"Emergency stops functional and accessible",c:true},{t:"LOTO isolation procedure documented",c:true},{t:"LOTO devices available for all energy points",c:true},{t:"PUWER risk assessments completed",c:true},{t:"Operators trained on all machines used",c:true},{t:"Pre-use checks completed and recorded",c:false},{t:"Defect reporting system in operation",c:true},{t:"Machinery maintenance records up to date",c:false},{t:"Dangerous parts unreachable with guards fitted",c:true}]},
+{name:"Chemical & fire safety",items:[{t:"COSHH assessments for all chemicals (COSHH 2002)",c:true},{t:"SDS available at point of use",c:true},{t:"Chemicals stored and labelled correctly",c:true},{t:"LEV systems operational and tested",c:true},{t:"Fire risk assessment documented (RR(FS)O 2005)",c:true},{t:"Extinguishers correct type, in date, accessible",c:true},{t:"Fire alarm tested weekly — records kept",c:true},{t:"Fire doors not propped — self-closing",c:true},{t:"Hot work permit system in operation",c:true},{t:"Spill kits available and stocked",c:true}]},
+{name:"Working at height",items:[{t:"WAH risk assessments in place (WAH Regs 2005)",c:true},{t:"Fixed platforms — guardrails in place",c:true},{t:"MEWP pre-use inspections completed",c:true},{t:"MEWP operators trained and authorised",c:true},{t:"Fragile roofs — barriers and warning signs",c:true},{t:"Ladders inspected and used correctly",c:false},{t:"Fall arrest equipment inspected and in date",c:false},{t:"WAH permit for high-risk activities",c:true},{t:"Falling object protection in place",c:true},{t:"Rescue plan for fall arrest situations",c:true}]},
+{name:"Welfare & general",items:[{t:"Welfare facilities clean and maintained (Workplace Regs 1992)",c:false},{t:"First aid kit stocked (H&S First Aid Regs 1981)",c:true},{t:"First aider appointed and available",c:true},{t:"DSE assessments completed (DSE Regs 1992)",c:false},{t:"Noise assessments and HPE in place (CNAWR 2005)",c:true},{t:"Drug and alcohol policy communicated",c:true},{t:"RIDDOR records maintained",c:true},{t:"Emergency plan documented",c:true},{t:"Statutory notices displayed",c:false},{t:"Mental health first aider appointed",c:false}]}
+]
+};
+
+var IND_DESCS={
+us_construction:"US Construction — OSHA 29 CFR 1926, Fall Protection, Excavations, Cranes, Hot Work",
+us_agriculture:"US Agriculture — OSHA 29 CFR 1928, EPA Worker Protection Standard, FLSA",
+us_maritime:"US Maritime — OSHA 29 CFR 1915/1917/1918, USCG, SOLAS, STCW",
+us_general:"US General Industry — OSHA 29 CFR 1910, NFPA 70E, ANSI standards",
+uk_construction:"UK Construction — CDM Regulations 2015, HSE, Work at Height Regulations 2005",
+uk_agriculture:"UK Agriculture — HSE, PUWER, COSHH, Confined Spaces Regulations 1997",
+uk_maritime:"UK Maritime — MCA, SOLAS, MLC 2006, ISM Code, Merchant Shipping Act 1995",
+uk_general:"UK General Industry — HSWA 1974, PUWER, COSHH, Workplace Regulations 1992"
+};
+
+var DOC_TYPES={
+us_construction:"JHA",us_agriculture:"JHA",us_maritime:"JSA",us_general:"JHA",
+uk_construction:"RAMS",uk_agriculture:"Risk Assessment",uk_maritime:"RAMS",uk_general:"Risk Assessment"
+};
+
+var curSec2=0,auditAns={},auditReg='us_construction',docCount=0,auditsDone=0;
+
+function updateGlobal(){
+  var v=document.getElementById('global-sel').value;
+  var sels=['rams-reg','audit-reg','inc-reg','ind-reg','tbx-reg'];
+  for(var i=0;i<sels.length;i++){var el=document.getElementById(sels[i]);if(el)el.value=v;}
+  updateTaskTypes();updateAuditReg();updateTbxTopics();
+  document.getElementById('ind-desc').textContent=IND_DESCS[v]||'';
+  var dtype=document.getElementById('rams-dtype');if(dtype&&DOC_TYPES[v])dtype.value=DOC_TYPES[v];
+}
+
+function updateTaskTypes(){
+  var reg=document.getElementById('rams-reg').value;
+  var sel=document.getElementById('rams-task');
+  sel.innerHTML='<option value="">Select task type...</option>';
+  var tasks=TASKS[reg]||[];
+  for(var i=0;i<tasks.length;i++){var o=document.createElement('option');o.value=tasks[i][0];o.textContent=tasks[i][0];sel.appendChild(o);}
+  var dtype=document.getElementById('rams-dtype');if(dtype&&DOC_TYPES[reg])dtype.value=DOC_TYPES[reg];
+  var sub=document.getElementById('rams-sub');
+  if(sub){var isUS=reg.indexOf('us_')===0;sub.textContent=(isUS?'OSHA-referenced ':'UK HSE-referenced ')+'risk assessment for your task';}
+}
+
+function updateAuditReg(){auditReg=document.getElementById('audit-reg').value;}
+
+function updateTbxTopics(){
+  var reg=document.getElementById('tbx-reg').value;
+  var sel=document.getElementById('tbx-topic');
+  sel.innerHTML='<option value="">Select topic...</option>';
+  var topics=TBX[reg]||[];
+  for(var i=0;i<topics.length;i++){var o=document.createElement('option');o.value=topics[i];o.textContent=topics[i];sel.appendChild(o);}
+}
+
+function showSec(id){
+  var sections=document.querySelectorAll('.section');
+  for(var i=0;i<sections.length;i++)sections[i].classList.remove('active');
+  var btns=document.querySelectorAll('.nav-btn');
+  for(var i=0;i<btns.length;i++)btns[i].classList.remove('active');
+  var el=document.getElementById(id);if(el)el.classList.add('active');
+  var order=['home','rams','audit','incident','induction','toolbox'];
+  var idx=order.indexOf(id);
+  if(idx>=0&&btns[idx])btns[idx].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function startAudit(){
+  auditReg=document.getElementById('audit-reg').value;
+  auditAns={};curSec2=0;
+  var d=document.getElementById('audit-date');if(d&&!d.value)d.value=new Date().toISOString().split('T')[0];
+  document.getElementById('audit-setup').style.display='none';
+  document.getElementById('audit-main').style.display='block';
+  document.getElementById('audit-results').style.display='none';
+  renderTabs2();renderList2();
+}
+
+function renderTabs2(){
+  var secs=AUDIT_DATA[auditReg]||[];
+  var html='';
+  for(var i=0;i<secs.length;i++){
+    var done=true,any=false;
+    for(var j=0;j<secs[i].items.length;j++){if(!auditAns[i+'_'+j])done=false;else any=true;}
+    var cls='tab'+(i===curSec2?' active':done?' done':'');
+    html+='<button class="'+cls+'" onclick="jumpSec2('+i+')">'+(i+1)+'. '+secs[i].name.split(' ')[0]+(done?' \u2713':any?' \u2026':'')+'</button>';
+  }
+  document.getElementById('audit-tabs').innerHTML=html;
+}
+
+function renderList2(){
+  var secs=AUDIT_DATA[auditReg]||[];
+  var sec=secs[curSec2];if(!sec)return;
+  var html='<div class="card"><div class="card-title">'+(curSec2+1)+' of '+secs.length+' \u2014 '+sec.name+'</div><div class="card-sub">Score each item. Critical items are flagged in red.</div>';
+  for(var i=0;i<sec.items.length;i++){
+    var key=curSec2+'_'+i,v=auditAns[key]||'';
+    html+='<div class="checklist-item"><select class="ci-select" onchange="setAns2('+curSec2+','+i+',this.value)">'
+      +'<option value=""'+(v===''?' selected':'')+'>\u2014 Select \u2014</option>'
+      +'<option value="c"'+(v==='c'?' selected':'')+'>Compliant</option>'
+      +'<option value="o"'+(v==='o'?' selected':'')+'>Observation</option>'
+      +'<option value="n"'+(v==='n'?' selected':'')+'>Non-compliant</option>'
+      +'<option value="x"'+(v==='x'?' selected':'')+'>N/A</option>'
+      +'</select><label class="ci-label">'+sec.items[i].t+'<span class="'+(sec.items[i].c?'crit':'std')+'">'+(sec.items[i].c?'Critical':'Std')+'</span></label></div>';
+  }
+  html+='</div>';
+  document.getElementById('audit-list').innerHTML=html;
+}
+
+function setAns2(s,i,v){auditAns[s+'_'+i]=v;renderTabs2();}
+function jumpSec2(i){curSec2=i;renderTabs2();renderList2();}
+function prevSec2(){if(curSec2>0){curSec2--;renderTabs2();renderList2();}}
+function nextSec2(){var secs=AUDIT_DATA[auditReg]||[];if(curSec2<secs.length-1){curSec2++;renderTabs2();renderList2();}}
+
+function finishAudit(){
+  document.getElementById('audit-main').style.display='none';
+  document.getElementById('audit-results').style.display='block';
+  var secs=AUDIT_DATA[auditReg]||[];
+  var tS=0,tM=0,tN=0;
+  var sd=[];
+  for(var si=0;si<secs.length;si++){
+    var s=0,m=0,nc=0;
+    for(var ii=0;ii<secs[si].items.length;ii++){var v=auditAns[si+'_'+ii];if(v&&v!=='x'){m+=2;if(v==='c')s+=2;else if(v==='o')s+=1;else if(v==='n')nc++;}}
+    tS+=s;tM+=m;tN+=nc;
+    sd.push({name:secs[si].name,s:s,m:m,pct:m>0?Math.round(s/m*100):0,nc:nc});
+  }
+  var op=tM>0?Math.round(tS/tM*100):0;
+  document.getElementById('res-score').textContent=tS+'/'+tM;
+  document.getElementById('res-pct').textContent=op+'%';
+  document.getElementById('res-nc').textContent=tN;
+  var site=document.getElementById('audit-site').value||'Workplace';
+  var org=document.getElementById('audit-org').value||'';
+  var isUS=auditReg.indexOf('us_')===0;
+  document.getElementById('audit-res-info').textContent=(org?org+' \u2014 ':'')+site+' | '+(isUS?'OSHA':'UK HSE')+' | '+new Date().toLocaleDateString('en-GB');
+  var rc=op>=85?'rag-g':op>=65?'rag-a':'rag-r';
+  var rt=op>=85?'GREEN \u2014 Satisfactory':op>=65?'AMBER \u2014 Improvement required':'RED \u2014 Urgent action required';
+  document.getElementById('overall-rag').innerHTML='<span class="'+rc+'">'+rt+'</span>';
+  var html='';
+  for(var i=0;i<sd.length;i++){
+    var bc=sd[i].pct>=85?'#70AD47':sd[i].pct>=65?'#FFC000':'#C00000';
+    html+='<div class="sec-row"><span class="sec-name">'+sd[i].name+'</span><span class="sec-bar-wrap"><div class="score-bar-wrap"><div class="score-bar" style="width:'+sd[i].pct+'%;background:'+bc+'"></div></div></span><span class="sec-pct">'+sd[i].pct+'%</span><div class="sec-rag" style="background:'+bc+'"></div></div>';
+  }
+  document.getElementById('sec-scores').innerHTML=html;
+  auditsDone++;document.getElementById('audit-count').textContent=auditsDone;
+  window._ad={sd:sd,op:op,tN:tN,reg:auditReg};
+}
+
+function resetAudit(){
+  auditAns={};curSec2=0;
+  document.getElementById('audit-setup').style.display='block';
+  document.getElementById('audit-main').style.display='none';
+  document.getElementById('audit-results').style.display='none';
+  document.getElementById('audit-report-wrap').style.display='none';
+}
+
+function g(id){var el=document.getElementById(id);return el?el.value||'[Not provided]':'[Not provided]';}
+
+function showLoader(parent,msg){
+  var l=document.createElement('div');l.className='loading';l.id='ai-ld';
+  l.innerHTML='<div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="margin-left:8px">'+(msg||'AI is generating your document...')+'</span>';
+  parent.appendChild(l);return l;
+}
+
+function callAI(prompt,outId,wrapId,msg){
+  var out=document.getElementById(outId);
+  var wrap=wrapId?document.getElementById(wrapId):null;
+  if(wrap)wrap.style.display='none';
+  out.textContent='';
+  var parent=wrap?wrap.parentNode:out.parentNode;
+  var loader=showLoader(parent,msg);
+  return fetch("",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","x-api-key":window.ANTHROPIC_KEY||"","anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-iab":"true"},
+    body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})
+  }).then(function(r){return r.json();}).then(function(d){
+    out.textContent=d.content?d.content.filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join(''):'No response received.';
+    if(wrap)wrap.style.display='block';
+    docCount++;document.getElementById('doc-count').textContent=docCount;
+  }).catch(function(){
+    out.textContent='Error connecting to AI. Please check:\n1. Your internet connection\n2. Your API key is set correctly\n\nTo set your API key, open this HTML file in a text editor and find:\n  window.ANTHROPIC_KEY = ""\nand add your key between the quotes.';
+    if(wrap)wrap.style.display='block';
+  }).finally(function(){loader.remove();if(wrap)wrap.style.display='block';});
+}
+
+function generateRAMS(){
+  var reg=g('rams-reg').split('_')[0]==='us'?'US':'UK';
+  var ind=g('rams-reg');var isUS=ind.indexOf('us_')===0;
+  var task=g('rams-task');var org=g('rams-org');var site=g('rams-site');
+  var sup=g('rams-sup');var workers=g('rams-workers');var dur=g('rams-dur');
+  var dtype=g('rams-dtype');var details=g('rams-details');var regs=REGS[ind];
+  var prompt='You are a certified safety professional (SMP, CHST) creating a professional '+dtype+' for the '+IND_DESCS[ind]+' industry.\n\nOrganisation: '+org+'\nLocation/Site: '+site+'\nTask/Operation: '+task+'\nSupervisor: '+sup+'\nWorkers: '+workers+'\nDuration: '+dur+'\nDetails: '+details+'\nApplicable regulations: '+regs+'\n\nWrite a complete, professional '+dtype+'. Use '+(isUS?'US terminology (OSHA standards, CFR references, US spelling)':'UK terminology (HSE guidance, UK legislation, UK spelling)')+'. Include:\n1. TASK DETAILS (project/site information table)\n2. SCOPE OF WORK/OPERATIONS (2-3 sentences)\n3. RISK ASSESSMENT TABLE (8-10 hazards specific to "'+task+'" — columns: Hazard | Persons at Risk | Existing Controls | Additional Controls | Likelihood 1-5 | Severity 1-5 | Risk Rating)\n4. METHOD STATEMENT / SEQUENCE OF OPERATIONS (8-10 numbered steps)\n5. PPE REQUIREMENTS\n6. EMERGENCY ARRANGEMENTS (include relevant emergency numbers for '+(isUS?'US — 911, OSHA hotline 1-800-321-OSHA':'UK — 999, HSE incident line 0345 300 9923')+')\n7. REGULATORY COMPLIANCE (key '+(isUS?'OSHA CFR':'UK legislation')+' applicable)\n\nBe specific to "'+task+'" — not generic.';
+  callAI(prompt,'rams-text','rams-out','Generating your '+dtype+'...');
+}
+
+function generateAuditReport(){
+  var d=window._ad||{};var reg=d.reg||'us_general';var isUS=reg.indexOf('us_')===0;
+  var site=document.getElementById('audit-site').value||'Site';
+  var auditor=document.getElementById('audit-auditor').value||'Auditor';
+  var org=document.getElementById('audit-org').value||'Organisation';
+  var date=document.getElementById('audit-date').value||'Today';
+  var rag=d.op>=85?'GREEN':d.op>=65?'AMBER':'RED';
+  var ss=(d.sd||[]).map(function(s){return s.name+': '+s.pct+'% ('+s.nc+' non-conformances)';}).join('\n');
+  var prompt='You are a certified safety professional (SMP, CHST) writing a formal '+IND_DESCS[reg]+' audit report.\n\nOrganisation: '+org+'\nSite: '+site+'\nAuditor: '+auditor+'\nDate: '+date+'\nOverall: '+d.op+'% \u2014 '+rag+'\nTotal non-conformances: '+d.tN+'\n\nSection scores:\n'+ss+'\n\nWrite a professional audit report using '+(isUS?'US terminology (OSHA standards, CFR references)':'UK terminology (HSE, CDM, UK legislation)')+'. Include:\n1. EXECUTIVE SUMMARY (3-4 sentences: overall condition, RAG/score status, key strengths and concerns)\n2. POSITIVE FINDINGS (3-5 bullet points from higher-scoring sections)\n3. AREAS FOR IMPROVEMENT (4-6 bullet points from lower-scoring sections)\n4. PRIORITY CORRECTIVE ACTIONS (top 5-7: Action | Priority | Timescale)\n5. REGULATORY COMPLIANCE OBSERVATIONS (reference specific '+(isUS?'OSHA CFR standards':'UK legislation / HSE guidance')+')\n6. RECOMMENDATIONS & NEXT STEPS\n7. NEXT AUDIT RECOMMENDATION';
+  callAI(prompt,'audit-report','audit-report-wrap','Generating audit report...');
+}
+
+function generateIncident(){
+  var reg=g('inc-reg');var isUS=reg.indexOf('us_')===0;
+  var prompt='You are a certified safety professional (SMP, CHST) completing a formal incident investigation report for the '+IND_DESCS[reg]+' industry.\n\nOrganisation: '+g('inc-site')+'\nIndustry: '+IND_DESCS[reg]+'\nType: '+g('inc-type')+'\nSeverity: '+g('inc-sev')+'\nDate/Time: '+g('inc-dt')+'\nLocation: '+g('inc-loc')+'\nPersons: '+g('inc-persons')+'\nReporter: '+g('inc-reporter')+'\nDescription: '+g('inc-desc')+'\nImmediate actions: '+g('inc-actions')+'\n\nWrite a comprehensive investigation report using '+(isUS?'US terminology (OSHA, CFR, ANSI standards, US spelling)':'UK terminology (HSE, RIDDOR, UK legislation, UK spelling)')+'. Include:\n1. INCIDENT SUMMARY (factual 2-3 sentences)\n2. SEQUENCE OF EVENTS (numbered chronological timeline)\n3. ROOT CAUSE ANALYSIS \u2014 5 WHYS\n4. CONTRIBUTING FACTORS (4-6: supervision, training, procedures, equipment, environment, behaviour)\n5. IMMEDIATE CORRECTIVE ACTIONS\n6. SHORT & LONG TERM CORRECTIVE ACTIONS (5-7: Action | Type | Responsible | Timescale)\n7. LESSONS LEARNED (3 key lessons)\n8. REGULATORY REPORTING ASSESSMENT ('+(isUS?'Is this OSHA recordable (300 log)? Is it reportable — fatality/hospitalization/amputation/eye loss? Reference 29 CFR 1904.':'Is this RIDDOR reportable? Reference RIDDOR 2013 — specify if over-7-day, specified injury, dangerous occurrence or occupational disease.')+' Explain reasoning.)\n9. SIGN-OFF FIELDS (investigator, supervisor, safety manager)';
+  callAI(prompt,'inc-text','inc-out','Generating investigation report...');
+}
+
+function generateInduction(){
+  var reg=g('ind-reg');var isUS=reg.indexOf('us_')===0;
+  var indType={us_construction:'construction site',us_agriculture:'farm/agricultural operation',us_maritime:'vessel/port facility',us_general:'workplace',uk_construction:'construction site',uk_agriculture:'farm/agricultural workplace',uk_maritime:'vessel/port facility',uk_general:'workplace'};
+  var prompt='You are a certified safety professional (SMP, CHST) delivering a '+indType[reg]+' safety induction.\n\nOrganisation: '+g('ind-org')+'\nLocation: '+g('ind-site')+' \u2014 '+g('ind-addr')+'\nManager: '+g('ind-mgr')+'\nEmergency Assembly: '+g('ind-muster')+'\nNearest Emergency Facility: '+g('ind-hosp')+'\nAccess Rules: '+g('ind-speed')+'\nSite Hazards: '+g('ind-hazards')+'\n\nWrite a complete induction briefing using '+(isUS?'US terminology (OSHA standards, US law, US spelling)':'UK terminology (HSE guidance, UK legislation, UK spelling)')+'. Include:\n1. WELCOME & OVERVIEW\n2. EMERGENCY PROCEDURES (use the specific assembly point and facility provided; include '+(isUS?'911 and site emergency number':'999 and site emergency number')+')\n3. SITE RULES (12-15 rules — include access/speed rule provided)\n4. SITE/WORKPLACE HAZARDS & CONTROLS (address the specific hazards listed above)\n5. PPE REQUIREMENTS\n6. LEGAL RESPONSIBILITIES (worker duties under '+(isUS?'OSH Act 1970 and applicable OSHA standards':'Health and Safety at Work Act 1974')+')\n7. REPORTING PROCEDURES\n8. INDUSTRY-SPECIFIC REQUIREMENTS\n9. SIGN-OFF DECLARATION\n10. SIGN-OFF TABLE (Name | Company | Role | Signature | Date \u2014 15 rows)';
+  callAI(prompt,'ind-text','ind-out','Building induction document...');
+}
+
+function generateToolbox(){
+  var reg=g('tbx-reg');var isUS=reg.indexOf('us_')===0;
+  var topic=g('tbx-topic');var org=g('tbx-org');var presenter=g('tbx-presenter');
+  var audience=g('tbx-audience');var ctx=g('tbx-ctx');
+  var prompt='You are a certified safety professional (SMP, CHST) writing a toolbox talk for the '+IND_DESCS[reg]+' industry.\n\nTopic: '+topic+'\nOrganisation: '+org+'\nPresenter: '+presenter+'\nAudience: '+audience+'\n'+(ctx&&ctx!=='[Not provided]'?'Recent context: '+ctx:'')+'\n\nWrite a complete ready-to-deliver toolbox talk script (10-15 minutes) using '+(isUS?'US terminology (OSHA standards, CFR references, US spelling)':'UK terminology (HSE guidance, UK legislation, UK spelling)')+'. Format:\n\nTOOLBOX TALK: '+topic.toUpperCase()+'\nOrganisation: '+org+' | Presenter: '+presenter+' | Audience: '+audience+'\n\n1. OPENING (attention-grabbing — statistic or incident reference if context provided)\n2. WHY THIS MATTERS (importance in '+IND_DESCS[reg]+' \u2014 include statistics)\n3. KEY HAZARDS (4-6 bullet points specific to this topic)\n4. LEGAL REQUIREMENTS (summary of applicable '+(isUS?'OSHA CFR standards':'UK legislation / HSE guidance')+')\n5. WHAT WE MUST DO \u2014 CONTROLS (6-8 numbered specific actions)\n6. WHAT TO DO IF SOMETHING GOES WRONG (3-4 steps)\n7. DISCUSSION QUESTIONS (3 for group discussion)\n8. KEY TAKEAWAYS (3 bullet points to remember)\n9. SIGN-OFF TABLE (Name | Signature | Date \u2014 15 rows)\n\nUse plain, direct language. Short sentences. Practical, not theoretical.';
+  callAI(prompt,'tbx-text','tbx-out','Generating toolbox talk...');
+}
+
+function copyOut(id,btn){
+  var t=document.getElementById(id).textContent;
+  if(!t||!t.trim())return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){
+      if(btn){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy to clipboard';},2000);}
+    }).catch(function(){fallbackCopy(t,btn);});
+  }else{fallbackCopy(t,btn);}
+}
+function fallbackCopy(t,btn){
+  var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');if(btn){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy to clipboard';},2000);}}catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* Init */
+window.ANTHROPIC_KEY="";
+updateTaskTypes();updateTbxTopics();
+var d=document.getElementById('audit-date');if(d)d.value=new Date().toISOString().split('T')[0];
+
+/* Keyboard nav for home cards */
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.classList.contains('home-card'))e.target.click();
+});
+</script>
+</body>
+</html>
